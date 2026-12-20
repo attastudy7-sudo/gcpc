@@ -525,7 +525,7 @@
     // The main action. Opening the resource marks the lesson as Learning.
     var returnBox = null;
     if (task.url) {
-      var cta = el("a", { "class": "btn btn-primary btn-lg ext", href: task.url, target: "_blank", rel: "noopener noreferrer", text: "Go to " + inf.source });
+      var cta = el("a", { "class": "btn btn-primary btn-lg ext", href: task.url, target: "_blank", rel: "noopener noreferrer", text: (/youtube\.com/.test(task.url) ? "Watch on YouTube" : "Go to " + inf.source) });
       cta.addEventListener("click", function () {
         pendingReturn = id;
         if (!statusOf(id)) setStatus(id, "learning");
