@@ -236,9 +236,8 @@ main { flex: 1; padding-top: var(--s2); padding-bottom: var(--s6); }
 .block > h2 + * { margin-top: var(--s1); }
 .page-head > * + * { margin-top: var(--s2); }
 .hero > * + * { margin-top: var(--s3); }
-.hero h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.08; }
+.hero h1 { font-size: clamp(1.75rem, 1.25rem + 2.2vw, 2.5rem); font-weight: 750; letter-spacing: -0.03em; line-height: 1.12; max-width: 20ch; }
 .hero .lead { font-size: 1.0625rem; }
-@media (min-width: 720px) { .hero h1 { font-size: 3rem; } }
 .lead { color: var(--muted); max-width: 36rem; }
 
 .label { font-size: 0.875rem; font-weight: 600; color: var(--muted); margin-bottom: var(--s2); letter-spacing: -0.005em; }
