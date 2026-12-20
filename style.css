@@ -1044,3 +1044,18 @@ body:has(dialog[open]) { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) { .lib-types .lib-chip { min-height: 42px; } .lib-types .lib-chip:hover:not([aria-pressed="true"]):not(:disabled) { color: var(--text); border-color: transparent transparent var(--border-strong); } }
 .lib-types .lib-n { background: var(--surface-2); border-radius: 999px; padding: 1px 7px; opacity: 1; color: var(--muted); }
 @media (min-width: 720px) { .lib-types { flex-wrap: nowrap; overflow-x: auto; margin: 0; padding: 0; } }
+
+/* Help: how to use the roadmap, with screenshots */
+.guide-steps { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s4); }
+.guide-step { display: grid; gap: var(--s3); padding: var(--s4); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.guide-text { display: grid; grid-template-columns: 36px 1fr; column-gap: var(--s3); row-gap: var(--s1); align-content: start; }
+.guide-num { grid-row: span 2; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: var(--text); color: var(--bg); font-weight: 800; }
+.guide-text h3 { font-size: 1.0625rem; font-weight: 750; align-self: center; }
+.guide-text p { grid-column: 2; color: var(--muted); font-size: 0.9375rem; line-height: 1.55; }
+.guide-shot { margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface-2); }
+.guide-shot img { display: block; width: 100%; height: auto; }
+.guide-step:not(.is-wide) .guide-shot { max-width: 20rem; justify-self: start; }
+@media (min-width: 720px) {
+  .guide-step:not(.is-wide) { grid-template-columns: 1fr 17rem; align-items: start; gap: var(--s5); }
+  .guide-step:not(.is-wide) .guide-shot { justify-self: end; max-width: none; width: 100%; }
+}

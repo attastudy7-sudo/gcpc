@@ -1027,6 +1027,19 @@
   /* ---------- Build: help ---------- */
   function buildHelp() {
     var h = D.help;
+    $("guide-title").textContent = h.guideTitle;
+    $("guide-intro").textContent = h.guideIntro || "";
+    h.guide.forEach(function (g, i) {
+      var img = el("img", { src: g.img, alt: g.alt, width: g.w, height: g.h, loading: "lazy", decoding: "async" });
+      $("guide-steps").appendChild(el("li", { "class": "guide-step" + (g.w > g.h ? " is-wide" : "") }, [
+        el("div", { "class": "guide-text" }, [
+          el("span", { "class": "guide-num", text: String(i + 1), "aria-hidden": "true" }),
+          el("h3", { text: g.title }),
+          el("p", { text: g.text })
+        ]),
+        el("figure", { "class": "guide-shot" }, [img])
+      ]));
+    });
     $("template-title").textContent = h.templateTitle;
     $("template-intro").textContent = h.templateIntro || "";
     $("template-intro").hidden = !h.templateIntro;
