@@ -191,7 +191,7 @@ window.CPC_DATA = {
           id: "f1", title: "1. Your first problems",
           goal: "Read input, print output, and get your first Accepted on a judge.",
           tasks: [
-            U("f1-cp", "Learn: what competitive programming is", "general/intro-cp", "Explains what contests look like, how problems are judged and what you are aiming for.", "Read the lesson."),
+            X("f1-cp", "Watch: what competitive programming is and how to start", "https://www.youtube.com/watch?v=xAeiXy8-9Y8", "YouTube, Errichto", "A beginner video by Errichto, a well-known competitive programmer and teacher. It explains what competitive programming is and how to get started.", "Watch the video. Note the sites and habits he recommends."),
             { id: "f1-verdicts", label: "Learn: what the judge's answers mean", source: "Getting started", skills: "Reading a verdict and knowing what to fix",
               summary: "After you submit, the judge replies with a verdict. Accepted means every test passed. Wrong Answer means your output was different on at least one test. Time Limit Exceeded means your program was too slow. Memory Limit Exceeded means it used too much memory. Runtime Error means it crashed, often by reading past the end of an array or dividing by zero. Compilation Error means the code could not be built.",
               todo: "Submit a solution you know is wrong once and see which verdict you get. Then fix it." },
