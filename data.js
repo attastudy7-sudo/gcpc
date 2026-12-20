@@ -212,7 +212,8 @@ window.CPC_DATA = {
             L("cpp", X("f2-cpp-string", "Learn: LearnCpp, std::string", "https://www.learncpp.com/cpp-tutorial/introduction-to-stdstring/", "LearnCpp", "How to store and work with text in C++.", "Read the lesson and write a program that reads a word and prints it backwards.")),
             L("java", X("f2-java-mooc", "Learn: Helsinki Java MOOC, part 3 (lists, arrays and strings)", "https://java-programming.mooc.fi/part-3", "Helsinki Java MOOC", "Covers lists, arrays and strings in Java, with exercises.", "Read part 3 and do the exercises.")),
             L("java", X("f2-java-eck", "Read: Javanotes, chapter 7 (arrays and ArrayLists)", "https://math.hws.edu/javanotes/", "Javanotes", "The free Java book again. Chapter 7 covers arrays and ArrayLists.", "Read chapter 7 and try the examples.")),
-            L("python", X("f2-py-ds", "Learn: Python Tutorial, data structures", "https://docs.python.org/3/tutorial/datastructures.html", "Python documentation", "Lists, tuples, sets and dictionaries in Python. It also shows how to use a list as a stack or a queue.", "Read the chapter and try each example."))
+            L("python", X("f2-py-ds", "Learn: Python Tutorial, data structures", "https://docs.python.org/3/tutorial/datastructures.html", "Python documentation", "Lists, tuples, sets and dictionaries in Python. It also shows how to use a list as a stack or a queue.", "Read the chapter and try each example.")),
+            L("cpp", X("f2-cph2", "Read: Competitive Programmer's Handbook, chapter 2 (Time complexity)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 2 of the free Competitive Programmer's Handbook covers how to estimate how fast a program is from its code. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 2 in the contents. Read it and try the examples."))
           ].concat(csesTasks(5, 12))
         },
         {
@@ -226,7 +227,8 @@ window.CPC_DATA = {
             L("java", X("f3-java-coll", "Learn: Java Tutorials, the Collections trail", "https://docs.oracle.com/javase/tutorial/collections/index.html", "Java Tutorials", "Java's built-in containers for lists, sets and maps. The trail explains the ideas and how to use each kind.", "Read the introduction, the interfaces lesson and the implementations lesson.")),
             L("java", X("f3-java-sort", "Read: Algorithms 4th Edition, elementary sorts", "https://algs4.cs.princeton.edu/21elementary", "Algorithms, 4th Edition", "Explains simple sorting methods with Java code, so you see what sorting does inside.", "Read the section and run the example code.")),
             L("python", X("f3-py-coll", "Look up: Python documentation, the collections module", "https://docs.python.org/3/library/collections.html", "Python documentation", "Extra containers that come with Python, such as deque (a fast queue), Counter and defaultdict. Use it as a reference.", "Read about deque, Counter and defaultdict.")),
-            { id: "f4-sorting", label: "Practice: CSES Sorting and Searching", url: CSES, todo: "Open the Sorting and Searching section and solve the first problems on the list." }
+            { id: "f4-sorting", label: "Practice: CSES Sorting and Searching", url: CSES, todo: "Open the Sorting and Searching section and solve the first problems on the list." },
+            L("cpp", X("f3-cph4", "Read: Competitive Programmer's Handbook, chapter 4 (Data structures)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 4 of the free Competitive Programmer's Handbook covers the C++ containers such as vectors, sets and maps, and what each one costs. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 4 in the contents. Read it and try the examples."))
           ]
         },
         {
@@ -255,7 +257,8 @@ window.CPC_DATA = {
             U("f4-rect", "Learn: rectangle geometry", "bronze/rect-geo", "Problems about rectangles whose sides line up with the grid: finding how much two rectangles overlap and how much area they cover. They are common in early contests and need no advanced maths.", "Read the lesson and try its practice problems."),
             U("f4-rec", "Learn: complete search with recursion", "bronze/complete-rec", "Uses recursion to go through every subset or every ordering of a set of items."),
             L("cpp", X("f4-cpp-rec", "Learn: LearnCpp, recursion", "https://www.learncpp.com/cpp-tutorial/recursion/", "LearnCpp", "Explains recursion in C++ with small examples.", "Read the lesson and write a recursive function that adds the numbers from 1 to n.")),
-            L("java", X("f4-java-eck", "Read: Javanotes, chapter 9 (linked data and recursion)", "https://math.hws.edu/javanotes/", "Javanotes", "Chapter 9 of the free Javanotes book explains recursion, along with linked data structures.", "Read the recursion sections of chapter 9 and trace the examples on paper."))
+            L("java", X("f4-java-eck", "Read: Javanotes, chapter 9 (linked data and recursion)", "https://math.hws.edu/javanotes/", "Javanotes", "Chapter 9 of the free Javanotes book explains recursion, along with linked data structures.", "Read the recursion sections of chapter 9 and trace the examples on paper.")),
+            L("cpp", X("f4-cph5", "Read: Competitive Programmer's Handbook, chapter 5 (Complete search)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 5 of the free Competitive Programmer's Handbook covers trying every possibility, including subsets and permutations with recursion. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 5 in the contents. Read it and try the examples."))
           ].concat(csesTasks(12, 24))
         },
         {
@@ -305,6 +308,7 @@ window.CPC_DATA = {
             U("i2-prefix", "Learn: prefix sums", "silver/prefix-sums", "A trick that lets you add up any part of a list instantly after one pass of preparation."),
             U("i2-prefix2", "Learn: more on prefix sums", "silver/more-prefix-sums", "Extends prefix sums to the largest sum of a part of a list, and to grids (2D)."),
             U("i2-window", "Learn: sliding window", "gold/sliding-window", "Keep track of a value over a window of neighbouring items as the window moves along the list."),
+            L("cpp", X("i2-cph9", "Read: Competitive Programmer's Handbook, chapter 9 (Range queries)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 9 of the free Competitive Programmer's Handbook covers answering questions about a stretch of an array, starting with prefix sums. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 9 in the contents. Read it and try the examples.")),
             { id: "i2-cses", label: "Practice: CSES Range Queries", url: CSES, todo: "Solve the first problems in the Range Queries section, the ones about sums and minimums over ranges." },
             { id: "i2-cf", todo: "Solve problems rated 1000 to 1300.", label: "Practice: Codeforces 1000 to 1300", url: CF_PROBLEMS }
           ]
@@ -320,7 +324,8 @@ window.CPC_DATA = {
             L("cpp", U("i3-cpp-lambda", "Learn: C++ lambda expressions", "general/lambda-funcs", "A short way to write a small function in place. It is handy for custom sorting in C++.", "Read the lesson and use a lambda in a sort.")),
             L("java", X("i3-java-merge", "Read: Algorithms 4th Edition, mergesort", "https://algs4.cs.princeton.edu/22mergesort", "Algorithms, 4th Edition", "Explains mergesort, a fast sorting method, with Java code.", "Read the section and trace the example on paper.")),
             U("i3-adhoc", "Learn: ad hoc problems", "bronze/ad-hoc", "Some problems fit no standard topic. You solve them by finding the one observation that makes them easy. This lesson shows how to think about them.", "Read the lesson and try its practice problems."),
-            { id: "i3-cf", todo: "Solve Div. 2 problems A to C.", label: "Practice: Codeforces Div. 2 A to C", url: CF_PROBLEMS }
+            { id: "i3-cf", todo: "Solve Div. 2 problems A to C.", label: "Practice: Codeforces Div. 2 A to C", url: CF_PROBLEMS },
+            L("cpp", X("i3-cph6", "Read: Competitive Programmer's Handbook, chapter 6 (Greedy algorithms)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 6 of the free Competitive Programmer's Handbook covers solving problems by always taking the best choice available right now. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 6 in the contents. Read it and try the examples."))
           ]
         },
         {
@@ -360,7 +365,9 @@ window.CPC_DATA = {
             C("i5-binexp", "Read: CP-Algorithms, binary exponentiation", "algebra/binary-exp.html", "A fast way to compute large powers, which is needed with modular arithmetic."),
             C("i5-gcd", "Read: CP-Algorithms, Euclidean algorithm (GCD)", "algebra/euclid-algorithm.html", "The standard fast way to find the greatest common divisor of two numbers."),
             C("i5-sieve", "Read: CP-Algorithms, sieve of Eratosthenes", "algebra/sieve-of-eratosthenes.html", "A fast way to find all the prime numbers up to a limit."),
-            { id: "i5-cf", todo: "Use the tag filter for math and number theory and solve problems rated 1000 to 1400.", label: "Practice: Codeforces, math, 1000 to 1400", url: CF_PROBLEMS }
+            { id: "i5-cf", todo: "Use the tag filter for math and number theory and solve problems rated 1000 to 1400.", label: "Practice: Codeforces, math, 1000 to 1400", url: CF_PROBLEMS },
+            L("cpp", X("i5-cph10", "Read: Competitive Programmer's Handbook, chapter 10 (Bit manipulation)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 10 of the free Competitive Programmer's Handbook covers working with the individual bits of a number. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 10 in the contents. Read it and try the examples.")),
+            L("cpp", X("i5-cph21", "Read: Competitive Programmer's Handbook, chapter 21 (Number theory)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 21 of the free Competitive Programmer's Handbook covers primes, divisors, modular arithmetic and related tools. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 21 in the contents. Read it and try the examples."))
           ]
         },
         {
@@ -377,6 +384,7 @@ window.CPC_DATA = {
             C("i6-cc", "Read: CP-Algorithms, connected components", "graph/search-for-connected-components.html", "How to find the separate groups of points in a graph, where every point in a group can reach every other."),
             C("i6-cycle", "Read: CP-Algorithms, finding a cycle", "graph/finding-cycle.html", "How to tell whether a graph contains a loop, and how to print it. Many problems reduce to this."),
             C("i6-bip", "Read: CP-Algorithms, checking a graph is bipartite", "graph/bipartite-check.html", "A graph is bipartite if you can colour every point with two colours so no connected points match. BFS or DFS checks this quickly."),
+            L("cpp", X("i6-cph12", "Read: Competitive Programmer's Handbook, chapter 12 (Graph traversal)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 12 of the free Competitive Programmer's Handbook covers visiting every node of a graph with depth-first and breadth-first search. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 12 in the contents. Read it and try the examples.")),
             { id: "i5-cses", label: "Practice: CSES Graph Algorithms", url: CSES, todo: "Solve the first problems in the Graph Algorithms section, such as Counting Rooms and Labyrinth." }
           ]
         },
@@ -388,7 +396,8 @@ window.CPC_DATA = {
             U("i9-dsu", "Learn: disjoint set union (DSU)", "gold/dsu", "A structure that keeps track of which items belong to the same group, and merges groups quickly. Also called union-find."),
             C("i9-cp-dsu", "Read: CP-Algorithms, disjoint set union", "data_structures/disjoint_set_union.html", "A second explanation of DSU, with code.", "Read the article and implement it once yourself."),
             L("java", X("i9-java-uf", "Read: Algorithms 4th Edition, union-find", "https://algs4.cs.princeton.edu/15uf", "Algorithms, 4th Edition", "The union-find idea explained step by step, with Java code.", "Read the section and run the example code.")),
-            { id: "i6-cf", todo: "Solve problems rated 1200 to 1600.", label: "Practice: Codeforces 1200 to 1600", url: CF_PROBLEMS }
+            { id: "i6-cf", todo: "Solve problems rated 1200 to 1600.", label: "Practice: Codeforces 1200 to 1600", url: CF_PROBLEMS },
+            L("cpp", X("i9-cph14", "Read: Competitive Programmer's Handbook, chapter 14 (Tree algorithms)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 14 of the free Competitive Programmer's Handbook covers traversing trees and answering questions about them. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 14 in the contents. Read it and try the examples."))
           ]
         },
         {
@@ -400,6 +409,7 @@ window.CPC_DATA = {
             U("i10-knap", "Learn: knapsack DP", "gold/knapsack", "Choosing items to fill a limited space, another classic DP problem."),
             C("i10-cp", "Read: CP-Algorithms, introduction to dynamic programming", "dynamic_programming/intro-to-dp.html", "Another explanation of the same idea, with worked examples.", "Read the article and redo its examples in your language."),
             { id: "i4-edu", todo: "Find the dynamic programming material in the courses and work through it.", label: "Learn: Codeforces EDU, dynamic programming", url: "https://codeforces.com/edu/courses" },
+            L("cpp", X("i10-cph7", "Read: Competitive Programmer's Handbook, chapter 7 (Dynamic programming)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 7 of the free Competitive Programmer's Handbook covers breaking a problem into smaller overlapping problems and remembering the answers. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 7 in the contents. Read it and try the examples.")),
             { id: "i4-cses", label: "Practice: CSES Dynamic Programming", url: CSES, todo: "Solve problems from the Dynamic Programming section, starting with Dice Combinations." }
           ]
         },
@@ -416,6 +426,7 @@ window.CPC_DATA = {
             C("i11-bf", "Read: CP-Algorithms, Bellman-Ford", "graph/bellman_ford.html", "Finds shortest paths even when some edges have negative cost, and can detect a loop that keeps making the path cheaper."),
             C("i11-fw", "Read: CP-Algorithms, Floyd-Warshall", "graph/all-pair-shortest-path-floyd-warshall.html", "Finds the shortest path between every pair of points at once. It is short to code and works when there are few points."),
             C("i11-01", "Read: CP-Algorithms, 0-1 BFS", "graph/01_bfs.html", "A faster shortest-path method for graphs where every edge costs 0 or 1."),
+            L("cpp", X("i11-cph13", "Read: Competitive Programmer's Handbook, chapter 13 (Shortest paths)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 13 of the free Competitive Programmer's Handbook covers finding the cheapest route between nodes in a weighted graph. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 13 in the contents. Read it and try the examples.")),
             { id: "i11-cses", label: "Practice: CSES Graph Algorithms", url: CSES, todo: "Continue the Graph Algorithms section with the shortest-path and spanning-tree problems." }
           ]
         },
@@ -490,7 +501,8 @@ window.CPC_DATA = {
             U("a10-cht", "Learn: convex hull trick", "plat/cht", "A way to find the best of many straight lines at a given point very quickly. It speeds up DP transitions that look like a line."),
             C("a10-cht2", "Read: CP-Algorithms, convex hull trick", "geometry/convex_hull_trick.html", "A second explanation of the convex hull trick, with code."),
             U("a10-matrix", "Learn: matrix exponentiation", "plat/matrix-expo", "Repeatedly multiplying a square table of numbers by itself lets you jump to step n of a repeating pattern, such as Fibonacci, in about log n steps."),
-            { id: "a10-cf", label: "Practice: Codeforces, dp tag, 1800 and up", url: CF_PROBLEMS, source: "Codeforces problemset", summary: "Harder dynamic programming problems on Codeforces. Expect to need an optimisation trick or a clever state.", todo: "Use the tag filter for dp and try problems rated 1800 or higher." }
+            { id: "a10-cf", label: "Practice: Codeforces, dp tag, 1800 and up", url: CF_PROBLEMS, source: "Codeforces problemset", summary: "Harder dynamic programming problems on Codeforces. Expect to need an optimisation trick or a clever state.", todo: "Use the tag filter for dp and try problems rated 1800 or higher." },
+            L("cpp", X("a10-cph23", "Read: Competitive Programmer's Handbook, chapter 23 (Matrices)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 23 of the free Competitive Programmer's Handbook covers using matrices in algorithms, including fast powers. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 23 in the contents. Read it and try the examples."))
           ]
         },
         {
@@ -504,6 +516,7 @@ window.CPC_DATA = {
             U("a1-sqrt", "Learn: square root decomposition and Mo's algorithm", "plat/sqrt", "Splitting data into blocks of about square-root size makes updates and queries both fairly fast. Mo's algorithm uses the same idea to answer many questions about parts of a list offline."),
             C("a1-sqrt-cp", "Read: CP-Algorithms, square root decomposition", "data_structures/sqrt_decomposition.html", "A second explanation of blocking, with code."),
             C("a1-treap", "Read: CP-Algorithms, treap", "data_structures/treap.html", "A search tree that stays balanced by giving each item a random priority. A harder structure, so treat it as optional."),
+            L("cpp", X("a1-cph28", "Read: Competitive Programmer's Handbook, chapter 28 (Segment trees revisited)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 28 of the free Competitive Programmer's Handbook covers more on segment trees, building on the range queries chapter. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 28 in the contents. Read it and try the examples.")),
             { id: "a1-cses", label: "Practice: CSES Range Queries", url: CSES, todo: "Solve problems from the Range Queries section." }
           ]
         },
@@ -519,6 +532,7 @@ window.CPC_DATA = {
             C("a2-cp-lca", "Read: CP-Algorithms, LCA with binary lifting", "graph/lca_binary_lifting.html", "Another way to find the lowest common ancestor."),
             U("a2-hld", "Learn: heavy-light decomposition", "plat/hld", "Cuts a tree into a few long chains so questions about paths can use a segment tree. It is a hard topic, so come back to it after the others."),
             U("a2-centroid", "Learn: centroid decomposition", "plat/centroid", "Repeatedly splits a tree at its middle point, which lets you count or answer questions about paths efficiently."),
+            L("cpp", X("a2-cph18", "Read: Competitive Programmer's Handbook, chapter 18 (Tree queries)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 18 of the free Competitive Programmer's Handbook covers answering questions about paths and subtrees in a tree. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 18 in the contents. Read it and try the examples.")),
             { id: "a2-cses", label: "Practice: CSES Tree Algorithms", url: CSES, todo: "Solve problems from the Tree Algorithms section." }
           ]
         },
@@ -534,6 +548,7 @@ window.CPC_DATA = {
             C("a3-rk", "Read: CP-Algorithms, Rabin-Karp", "string/rabin-karp.html", "Finds a pattern inside a text by comparing hashes instead of letters."),
             C("a3-aho", "Read: CP-Algorithms, Aho-Corasick", "string/aho_corasick.html", "Searches for many words in a text at the same time. It is built on a trie."),
             C("a3-sa", "Read: CP-Algorithms, suffix array", "string/suffix-array.html", "Sorts every ending of a string, which lets you answer many questions about text. A hard topic, so treat it as optional at first."),
+            L("cpp", X("a3-cph26", "Read: Competitive Programmer's Handbook, chapter 26 (String algorithms)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 26 of the free Competitive Programmer's Handbook covers hashing and other tools for working with text. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 26 in the contents. Read it and try the examples.")),
             { id: "a3-cses", label: "Practice: CSES String Algorithms", url: CSES, todo: "Solve problems from the String Algorithms section." }
           ]
         },
@@ -549,7 +564,9 @@ window.CPC_DATA = {
             C("a9-stars", "Read: CP-Algorithms, stars and bars", "combinatorics/stars_and_bars.html", "A counting trick for sharing identical items among people, or splitting a number into parts."),
             C("a9-catalan", "Read: CP-Algorithms, Catalan numbers", "combinatorics/catalan-numbers.html", "A famous sequence that counts things like correct bracket arrangements."),
             C("a9-crt", "Read: CP-Algorithms, Chinese remainder theorem", "algebra/chinese-remainder-theorem.html", "Recovers a number from its remainders when divided by several different numbers."),
-            C("a9-phi", "Read: CP-Algorithms, Euler's totient function", "algebra/phi-function.html", "Counts the numbers up to n that share no factor with n. It appears in many modular arithmetic problems.")
+            C("a9-phi", "Read: CP-Algorithms, Euler's totient function", "algebra/phi-function.html", "Counts the numbers up to n that share no factor with n. It appears in many modular arithmetic problems."),
+            L("cpp", X("a9-cph22", "Read: Competitive Programmer's Handbook, chapter 22 (Combinatorics)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 22 of the free Competitive Programmer's Handbook covers counting arrangements and selections. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 22 in the contents. Read it and try the examples.")),
+            L("cpp", X("a9-cph24", "Read: Competitive Programmer's Handbook, chapter 24 (Probability)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 24 of the free Competitive Programmer's Handbook covers working out how likely events are and expected values. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 24 in the contents. Read it and try the examples."))
           ]
         },
         {
@@ -565,7 +582,8 @@ window.CPC_DATA = {
             C("a4-euler", "Read: CP-Algorithms, Euler path", "graph/euler_path.html", "A route that uses every edge of a graph exactly once, and how to tell whether one exists."),
             C("a4-2sat", "Read: CP-Algorithms, 2-SAT", "graph/2SAT.html", "Solves problems made of many either-or rules by turning them into a graph. It builds on strongly connected components."),
             C("a4-mcf", "Read: CP-Algorithms, minimum cost flow", "graph/min_cost_flow.html", "Like maximum flow, but each pipe has a cost and you want the cheapest way to send the flow."),
-            { id: "a4-cf", todo: "Solve Div. 1 and Div. 2 problems D to F.", label: "Practice: Codeforces Div. 1 and Div. 2 D to F", url: CF_PROBLEMS }
+            { id: "a4-cf", todo: "Solve Div. 1 and Div. 2 problems D to F.", label: "Practice: Codeforces Div. 1 and Div. 2 D to F", url: CF_PROBLEMS },
+            L("cpp", X("a4-cph20", "Read: Competitive Programmer's Handbook, chapter 20 (Flows and cuts)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 20 of the free Competitive Programmer's Handbook covers maximum flow and minimum cuts in a network. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 20 in the contents. Read it and try the examples."))
           ]
         },
         {
@@ -581,7 +599,8 @@ window.CPC_DATA = {
             U("a5-hull", "Learn: convex hull", "plat/convex-hull", "Finds the smallest convex shape that contains a set of points, as if stretching a rubber band around them."),
             C("a5-hull-cp", "Read: CP-Algorithms, convex hull", "geometry/convex-hull.html", "A second explanation of the convex hull, with code."),
             { id: "a5-cses-adv", label: "Practice: CSES Advanced Techniques", url: CSES, todo: "Solve problems from the Advanced Techniques section." },
-            { id: "a5-cses-geo", label: "Practice: CSES Geometry", url: CSES, todo: "Solve problems from the Geometry section." }
+            { id: "a5-cses-geo", label: "Practice: CSES Geometry", url: CSES, todo: "Solve problems from the Geometry section." },
+            L("cpp", X("a5-cph29", "Read: Competitive Programmer's Handbook, chapter 29 (Geometry)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 29 of the free Competitive Programmer's Handbook covers points, lines and polygons in code. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 29 in the contents. Read it and try the examples."))
           ]
         },
         {
@@ -590,7 +609,8 @@ window.CPC_DATA = {
           tasks: [
             C("a12-nim", "Read: CP-Algorithms, Sprague-Grundy theorem and Nim", "game_theory/sprague-grundy-nim.html", "The theory behind games where players take turns and the last mover wins. It lets you find the winner of many games with a simple calculation."),
             C("a12-graph", "Read: CP-Algorithms, games on arbitrary graphs", "game_theory/games_on_graphs.html", "Games where the positions and moves form a graph, and how to work out which positions are wins and which are losses."),
-            { id: "a12-cf", label: "Practice: Codeforces, games tag", url: CF_PROBLEMS, source: "Codeforces problemset", summary: "Problems about two players taking turns. Start with the easier ones and look for a pattern in small cases.", todo: "Use the tag filter for games and solve problems rated 1400 to 1800." }
+            { id: "a12-cf", label: "Practice: Codeforces, games tag", url: CF_PROBLEMS, source: "Codeforces problemset", summary: "Problems about two players taking turns. Start with the easier ones and look for a pattern in small cases.", todo: "Use the tag filter for games and solve problems rated 1400 to 1800." },
+            L("cpp", X("a12-cph25", "Read: Competitive Programmer's Handbook, chapter 25 (Game theory)", "https://cses.fi/book/book.pdf", "CSES", "Chapter 25 of the free Competitive Programmer's Handbook covers deciding who wins a game when both players play perfectly. A second explanation to read alongside the lesson above. Its code is in C++.", "Open the book and find chapter 25 in the contents. Read it and try the examples."))
           ]
         },
          {
