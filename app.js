@@ -490,6 +490,24 @@
     return el("div", { "class": "drawer-inner" }, children);
   }
 
+  /* Say exactly what the button does and where it goes. */
+  function ctaLabel(task, inf) {
+    var site = inf.source || "the site";
+    var verb = (task.label.split(":")[0] || "").toLowerCase();
+    if (/youtube\.com/.test(task.url)) {
+      var who = site.replace(/^YouTube,?\s*/, "");
+      return "Watch the video on YouTube" + (who ? " (" + who + ")" : "");
+    }
+    if (verb === "watch") return "Watch the video on " + site;
+    if (verb === "learn") return "Open the lesson on " + site;
+    if (verb === "read") return "Read it on " + site;
+    if (verb === "look up") return "Look it up on " + site;
+    if (verb === "practice") return "Solve the problems on " + site;
+    if (verb === "check") return "Open it on " + site;
+    if (verb === "build" || verb === "contest") return "Open " + site;
+    return "Solve this problem on " + site;
+  }
+
   function lessonDrawer(id) {
     var info = TASK[id], task = info.task, step = info.step, tier = info.tier;
     var parts = splitTitle(step.title), sl = splitLabel(task.label), inf = taskInfo(task);
@@ -525,7 +543,7 @@
     // The main action. Opening the resource marks the lesson as Learning.
     var returnBox = null;
     if (task.url) {
-      var cta = el("a", { "class": "btn btn-primary btn-lg ext", href: task.url, target: "_blank", rel: "noopener noreferrer", text: (/youtube\.com/.test(task.url) ? "Watch on YouTube" : "Go to " + inf.source) });
+      var cta = el("a", { "class": "btn btn-primary btn-lg ext", href: task.url, target: "_blank", rel: "noopener noreferrer", text: ctaLabel(task, inf) });
       cta.addEventListener("click", function () {
         pendingReturn = id;
         if (!statusOf(id)) setStatus(id, "learning");
