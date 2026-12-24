@@ -26,7 +26,7 @@ then visit http://localhost:8000.
 
 Everything you see on the site comes from `data.js`. You never need to touch `app.js` to change content.
 
-**Progress is automatic.** Opening a lesson's link marks it Learning. When the learner comes back to the tab the drawer asks whether they finished, and pressing Next marks a Learning lesson Done (a lesson with no link is marked Done by Next, unless it was skipped). The Learning, Done and Skip buttons are only for changing it by hand.
+**Progress is automatic.** Opening a lesson marks it Learning. When the learner comes back from a new tab the drawer asks whether they finished, and pressing Next marks a Learning lesson Done (a lesson with no link is marked Done by Next, unless it was skipped). The Learning, Done and Skip buttons are only for changing it by hand.
 
 **Structure:** tier, then steps (numbered modules), then tasks (lessons). The site follows the roadmap.sh pattern: one flowchart at `#roadmap` (the old `#syllabus` link still works) with a spine of modules and each module's lessons hanging off it. Clicking a module (`#m/<step id>`) or a lesson (`#l/<task id>`) opens a side drawer over the chart. Each lesson can be marked Learning, Done or Skip. Skipped lessons are left out of the totals.
 
@@ -42,6 +42,10 @@ Everything you see on the site comes from `data.js`. You never need to touch `ap
 ```
 
 **Lesson page:** each task opens its own page with the site's description, a "What to do" line and a "Go to ..." button. The button opens the link in a new tab and ticks the lesson. A lesson can still be ticked or unticked by hand, because opening a link does not prove the work is done. A label that starts with "Learn:", "Read:", "Watch:", "Look up:", "Practice:", "Contest:" or "Check:" shows that word as a small type tag.
+
+**Roadmap views:** the roadmap has a **Map** (flowchart) and a **List** (collapsible modules), both built from `tiers`. The choice is remembered in the browser.
+
+**In-app reader:** lessons open inside the site (address `#r/<task id>`) with **Mark done** and **Next** underneath, **Previous** and **Next** running across modules, and a sidebar with the course **Outline** and the lesson **Notes**. The sidebar can be hidden (remembered on larger screens) and slides over the page on small ones. YouTube links play in an embedded player. Sites that refuse to be framed are listed in `noEmbed` in `data.js` and open in a new tab, as do PDFs on browsers that cannot show them inside a page. To send a single lesson to a new tab, set `embed: false` on the task. When you link a new site, open one of its lessons here and check that it displays; if it stays blank, add its host to `noEmbed`. Links inside a framed page are controlled by that site: one that leads to a site refusing to be framed (GitHub, for example) shows an error inside the reader, so the reader offers **Back to the lesson**; long-press or Ctrl+click opens a link in a new tab. Logging in to a framed site (for example to submit on CSES) generally does not work, so use **New tab** for that. YouTube videos do not embed when `index.html` is opened straight from a file, so test them with the local server.
 
 - `todo`: the "What to do" line (set it on every linked task).
 - `summary` and `skills`: beginner-language text for the lesson drawer ("What this task is" and "What it practises"). `TASK_NOTES` in `data.js` holds the summaries for tasks that do not set one inline. A task with no `url` gets no "Go to" button, only the Learning / Done / Skip buttons.
@@ -60,6 +64,14 @@ Everything you see on the site comes from `data.js`. You never need to touch `ap
 ## Progress, export and import
 
 Progress is stored in the visitor's browser (`localStorage`, key `ghanacpc.progress.v1`). If storage is blocked, the site still works for the session and shows a warning. "Export progress" downloads a small JSON file (`ghana-cpc-progress.json`); "Import progress" loads it on another device. "Reset progress" asks for confirmation first.
+
+## Publish on Vercel
+
+1. Push these files to a GitHub repository.
+2. On Vercel, choose **Add New, Project** and import the repository.
+3. Set **Framework Preset** to **Other**, leave the build command empty, and click **Deploy**.
+
+Later pushes to `main` deploy automatically. Progress is stored per web address, so learners who move from an old address need to **Export** there and **Import** on the new one.
 
 ## Publish on GitHub Pages
 

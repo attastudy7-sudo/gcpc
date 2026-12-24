@@ -269,7 +269,7 @@
     };
   }
 
-  var SRC_TAGS = [["cses.fi", "CSES"], ["usaco.guide", "USACO"], ["cp-algorithms.com", "CP-Algorithms"],
+  var SRC_TAGS = [["youtube.com", "YouTube"], ["cses.fi", "CSES"], ["usaco.guide", "USACO"], ["cp-algorithms.com", "CP-Algorithms"],
     ["codeforces.com", "Codeforces"], ["neetcode.io", "NeetCode"], ["leetcode.com", "LeetCode"], ["icpc.global", "ICPC"],
     ["learncpp.com", "LearnCpp"], ["www.learncpp.com", "LearnCpp"], ["en.cppreference.com", "cppreference"],
     ["java-programming.mooc.fi", "Helsinki MOOC"], ["docs.oracle.com", "Oracle"], ["algs4.cs.princeton.edu", "Princeton"],
@@ -440,7 +440,7 @@
       if ($("view-roadmap").hidden) return;
       var active = -1;
       D.tiers.forEach(function (t, i) {
-        if (tierEls[t.id].getBoundingClientRect().top <= 300) active = i;
+        if ((rmView === "list" ? listTiers : tierEls)[t.id].getBoundingClientRect().top <= 300) active = i;
       });
       pillEls.forEach(function (p, i) {
         if (i === active) p.setAttribute("aria-current", "true"); else p.removeAttribute("aria-current");
@@ -454,18 +454,102 @@
 
     $("jump-here").addEventListener("click", function () {
       var cur = document.querySelector(".rm-step.is-current") || document.querySelector(".rm-step");
+      if (rmView === "list") {
+        var n = nextTask();
+        cur = listSteps[(n ? n.step : D.tiers[0].steps[0]).id];
+        cur.open = true;
+      }
       if (cur) cur.scrollIntoView({ block: "center", behavior: "smooth" });
     });
   }
 
+  /* ---------- Roadmap: list view (the same course as collapsible modules) ---------- */
+  var KEY_VIEW = "ghanacpc.roadmapView";
+  var listRefresh = [];
+  var listTiers = {}, listSteps = {};
+  var rmView = "map";
+
+  function buildList() {
+    var box = $("roadmap-list");
+    D.tiers.forEach(function (tier, ti) {
+      var stage = el("section", { "class": "rl-stage lvl-" + (ti + 1) }, [
+        el("div", { "class": "rl-head" }, [
+          el("div", null, [el("h2", { text: tier.title }), el("p", { "class": "muted", text: tier.who + " " + tier.focus })]),
+          makeProgress(tier.title + " progress", function () { return tierCounts(tier); })
+        ])
+      ]);
+      listTiers[tier.id] = stage;
+      tier.steps.forEach(function (step) {
+        var parts = splitTitle(step.title);
+        var count = el("span", { "class": "rl-count num" });
+        var fill = el("span");
+        var list = el("ul");
+        var det = el("details", { "class": "rl-mod" }, [
+          el("summary", null, [
+            el("span", { "class": "ol-num num", text: parts.num || "+" }),
+            el("span", { "class": "rl-name" }, [
+              el("strong", { text: parts.name }),
+              step.goal ? el("span", { text: step.goal }) : null
+            ]),
+            el("span", { "class": "rl-prog" }, [count, el("span", { "class": "rd-bar", "aria-hidden": "true" }, [fill])])
+          ]),
+          list
+        ]);
+        listSteps[step.id] = det;
+        step.tasks.forEach(function (t) {
+          var sl = splitLabel(t.label);
+          var mark = el("span", { "class": "rm-mark", "aria-hidden": "true" }, [tickIcon()]);
+          var sr = el("span", { "class": "sr-only" });
+          var li = el("li", null, [el("a", { "class": "rl-item", href: "#l/" + t.id }, [
+            mark,
+            el("span", { "class": "rl-item-name", text: sl.name }),
+            sl.type ? el("span", { "class": typeClass(sl.type), text: sl.type }) : null,
+            el("span", { "class": "rl-src", text: srcTag(t) }),
+            sr
+          ])]);
+          list.appendChild(li);
+          listRefresh.push(function () {
+            var s = statusOf(t.id);
+            li.hidden = !isVisible(t);
+            mark.className = "rm-mark" + (s ? " m-" + s : "");
+            sr.textContent = s ? ", " + statusLabel(s) : "";
+          });
+        });
+        listRefresh.push(function () {
+          var c = stepCounts(step);
+          count.textContent = c.done + "/" + c.total;
+          fill.style.width = (c.total ? Math.round(c.done / c.total * 100) : 0) + "%";
+        });
+        stage.appendChild(det);
+      });
+      box.appendChild(stage);
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll("[data-rmview]"), function (b) {
+      b.addEventListener("click", function () { setRoadmapView(b.getAttribute("data-rmview"), true); });
+    });
+    setRoadmapView(storeGet(KEY_VIEW) === "list" ? "list" : "map");
+  }
+
+  function setRoadmapView(v, fromUser) {
+    rmView = v;
+    $("roadmap-body").hidden = v !== "map";
+    $("roadmap-list").hidden = v !== "list";
+    $("key-btn").hidden = v !== "map";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-rmview]"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-rmview") === v ? "true" : "false");
+    });
+    if (fromUser) { storeSet(KEY_VIEW, v); window.dispatchEvent(new Event("resize")); }
+  }
+
   /* ---------- Drawer: opens over the roadmap for a module or a lesson ---------- */
   var dlg = $("drawer");
-  var drawerTarget = null; // { kind: "m"|"l", id }
+  var drawerTarget = null; // { kind: "m"|"l"|"r", id }  (r = the in-app reader)
   var drawerRefresh = null;
   var pendingReturn = null; // lesson id whose link was just opened
   var returnShow = null;    // shows the "did you finish?" box for the open lesson
   document.addEventListener("visibilitychange", function () {
-    if (document.visibilityState === "visible" && pendingReturn && drawerTarget && drawerTarget.kind === "l" && drawerTarget.id === pendingReturn && returnShow) returnShow();
+    if (document.visibilityState === "visible" && pendingReturn && drawerTarget && drawerTarget.kind !== "m" && drawerTarget.id === pendingReturn && returnShow) returnShow();
   });
 
   function drawerShell(eyebrowText, titleText, body, foot) {
@@ -508,6 +592,280 @@
     return "Solve this problem on " + site;
   }
 
+  /* ---------- In-app reader: what can be shown inside this site ---------- */
+  // Returns { src, video } when the lesson can be shown in a frame here, else null.
+  // Sites that refuse to be framed are listed in data.js (`noEmbed`).
+  function embedFor(task) {
+    var url;
+    if (!task.url || task.embed === false) return null;
+    try { url = new URL(task.url); } catch (e) { return null; }
+    if (url.protocol !== "https:") return null;
+    var host = url.hostname.replace(/^www\./, "");
+    if (host === "youtube.com") {
+      var v = url.searchParams.get("v");
+      // YouTube refuses to play when this page is opened straight from a file.
+      if (!v || location.protocol === "file:") return null;
+      return { src: "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v), video: true };
+    }
+    if ((D.noEmbed || []).indexOf(host) !== -1) return null;
+    // Most phone browsers cannot show a PDF inside a page.
+    if (/\.pdf$/i.test(url.pathname) && navigator.pdfViewerEnabled === false) return null;
+    return { src: task.url, video: false };
+  }
+
+  // Where Back, Next and "what comes after this" point for a lesson.
+  function neighbours(id) {
+    var info = TASK[id], step = info.step;
+    var vis = visibleTasks(step), idx = vis.indexOf(info.task);
+    var list = step.track === "Interview" ? SIDE : MAIN;
+    return { prev: vis[idx - 1], next: vis[idx + 1], nextMod: list[list.indexOf(step) + 1] || null };
+  }
+
+  function nextButton(id, nb, hrefFor) {
+    var task = TASK[id].task, next = nb.next, nextMod = nb.nextMod;
+    var href, name;
+    if (next) { href = hrefFor(next); name = splitLabel(next.label).name; }
+    else if (nextMod) { href = "#m/" + nextMod.id; name = "Module: " + splitTitle(nextMod.title).name; }
+    else { href = "#roadmap"; name = "Back to the roadmap"; }
+    var a = el("a", { "class": "btn btn-primary drawer-next", href: href }, [
+      el("span", { "class": "dn-text" }, [el("span", { "class": "dn-label", text: next ? "Next" : nextMod ? "Next module" : "Finish" }), el("span", { "class": "dn-name", text: name })]),
+      el("span", { "class": "db-arrow", "aria-hidden": "true", text: "\u2192" })
+    ]);
+    a.addEventListener("click", function () {
+      var st = statusOf(id);
+      // A lesson with a link counts as done once you started it and moved on.
+      // A lesson with no link counts as done when you press Next (unless you skipped it).
+      if (task.url ? st === "learning" : (st === "" || st === "learning")) { pendingReturn = null; setStatus(id, "done"); }
+    });
+    return a;
+  }
+
+  var KEY_OUTLINE = "ghanacpc.outline"; // "closed" once the learner hides the sidebar
+  var sideTab = "outline";              // which sidebar tab is showing
+  var openModules = {};                 // step id -> expanded in the outline
+  var closeOverlay = null;              // set while the sidebar covers the page (small screens)
+  var narrow = window.matchMedia("(max-width: 899px)");
+
+  function icon(paths) {
+    var s = svgEl("svg", { viewBox: "0 0 24 24", "aria-hidden": "true", "class": "ri" });
+    paths.forEach(function (d) { s.appendChild(svgEl("path", { d: d })); });
+    return s;
+  }
+  var I_PANEL = ["M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z", "M9 5v14"];
+  var I_CLOSE = ["M6 6l12 12", "M18 6L6 18"];
+  var I_PREV = ["M19 12H5", "M11 18l-6-6 6-6"];
+  var I_NEXT = ["M5 12h14", "M13 6l6 6-6 6"];
+  var I_OUT = ["M14 4h6v6", "M20 4l-9 9", "M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"];
+
+  function hrefForTask(t) { return (embedFor(t) ? "#r/" : "#l/") + t.id; }
+
+  // The course outline: every stage, its modules, and their lessons.
+  function buildOutline(currentId, refreshers) {
+    var box = el("nav", { "class": "ol-root", "aria-label": "Course outline" });
+    D.tiers.forEach(function (tier, ti) {
+      var group = el("section", { "class": "ol-stage lvl-" + (ti + 1) }, [el("h3", { text: tier.title })]);
+      tier.steps.forEach(function (step) {
+        var parts = splitTitle(step.title);
+        var count = el("span", { "class": "ol-count num" });
+        var det = el("details", { "class": "ol-mod" }, [
+          el("summary", null, [
+            el("span", { "class": "ol-num num", text: parts.num || "+" }),
+            el("span", { "class": "ol-mod-name", text: parts.name }),
+            count
+          ])
+        ]);
+        var here = TASK[currentId].step === step;
+        det.open = here || !!openModules[step.id];
+        if (here) det.classList.add("is-here");
+        det.addEventListener("toggle", function () { openModules[step.id] = det.open; });
+        var list = el("ul");
+        step.tasks.forEach(function (t) {
+          var sl = splitLabel(t.label);
+          var mark = el("span", { "class": "rm-mark", "aria-hidden": "true" }, [tickIcon()]);
+          var sr = el("span", { "class": "sr-only" });
+          var a = el("a", { "class": "ol-item", href: hrefForTask(t) }, [
+            mark,
+            el("span", { "class": "ol-text" }, [
+              el("span", { "class": "ol-name", text: sl.name }),
+              el("span", { "class": "ol-meta", text: [sl.type, srcTag(t)].filter(Boolean).join(" \u00b7 ") })
+            ]),
+            sr
+          ]);
+          if (t.id === currentId) a.setAttribute("aria-current", "page");
+          var li = el("li", null, [a]);
+          list.appendChild(li);
+          refreshers.push(function () {
+            var s = statusOf(t.id);
+            li.hidden = !isVisible(t) && t.id !== currentId;
+            mark.className = "rm-mark" + (s ? " m-" + s : "");
+            sr.textContent = s ? ", " + statusLabel(s) : "";
+          });
+        });
+        det.appendChild(list);
+        group.appendChild(det);
+        refreshers.push(function () { var c = stepCounts(step); count.textContent = c.done + "/" + c.total; });
+      });
+      box.appendChild(group);
+    });
+    return box;
+  }
+
+  function buildNotes(id, inf) {
+    var box = el("div", { "class": "rn-root" });
+    var task = TASK[id].task;
+    if (inf.todo) box.appendChild(el("div", { "class": "rn-todo" }, [el("h3", { text: "What to do" }), el("p", { text: inf.todo })]));
+    [["What this lesson is", inf.summary], ["What it practises", inf.skills], ["Where this is from", inf.resource]].forEach(function (f) {
+      if (f[1]) box.appendChild(el("div", null, [el("h3", { text: f[0] }), el("p", { text: f[1] })]));
+    });
+    var skip = el("button", { type: "button", "class": "btn btn-sm" });
+    skip.addEventListener("click", function () { setStatus(task.id, statusOf(task.id) === "skip" ? "" : "skip"); });
+    box.appendChild(skip);
+    return { box: box, skip: skip };
+  }
+
+  function readerView(id) {
+    var info = TASK[id], task = info.task, step = info.step;
+    var parts = splitTitle(step.title), sl = splitLabel(task.label), inf = taskInfo(task);
+    var emb = embedFor(task);
+    var refreshers = [];
+
+    // Previous and next run straight across module boundaries.
+    var flat = [];
+    (step.track === "Interview" ? SIDE : MAIN).forEach(function (s) {
+      s.tasks.forEach(function (t) { if (isVisible(t) || t === task) flat.push(t); });
+    });
+    var at = flat.indexOf(task), prev = flat[at - 1], next = flat[at + 1];
+
+    /* ---- top bar ---- */
+    var toggle = el("button", { type: "button", "class": "rd-iconbtn", "aria-controls": "rd-side" }, [icon(I_PANEL)]);
+    var close = el("button", { type: "button", "class": "rd-iconbtn", "aria-label": "Close the reader" }, [icon(I_CLOSE)]);
+    close.addEventListener("click", function () { dlg.close(); });
+    var modFill = el("span"), modCount = el("span", { "class": "num" });
+    var out = el("a", { "class": "rd-btn rd-out", href: task.url, target: "_blank", rel: "noopener noreferrer", "aria-label": "Open on " + inf.source + " in a new tab" }, [icon(I_OUT), el("span", { "class": "rd-label", text: "New tab" })]);
+    out.addEventListener("click", function () { pendingReturn = id; });
+    var top = el("header", { "class": "rd-top" }, [
+      toggle,
+      el("div", { "class": "rd-title" }, [
+        el("p", { text: (parts.num ? "Module " + parts.num + " \u00b7 " : "") + parts.name }),
+        el("h2", { id: "drawer-title", text: sl.name })
+      ]),
+      el("div", { "class": "rd-progress" }, [modCount, el("span", { "class": "rd-bar", "aria-hidden": "true" }, [modFill])]),
+      out,
+      close
+    ]);
+
+    /* ---- sidebar ---- */
+    var outline = buildOutline(id, refreshers);
+    var notes = buildNotes(id, inf);
+    var panes = { outline: outline, notes: notes.box };
+    var tabs = el("div", { "class": "rd-tabs", role: "group", "aria-label": "Sidebar" });
+    var tabBtns = {};
+    function showTab(name) {
+      sideTab = name;
+      Object.keys(panes).forEach(function (k) {
+        panes[k].hidden = k !== name;
+        tabBtns[k].setAttribute("aria-pressed", k === name ? "true" : "false");
+      });
+    }
+    [["outline", "Outline"], ["notes", "Notes"]].forEach(function (p) {
+      var b = el("button", { type: "button", text: p[1] });
+      b.addEventListener("click", function () { showTab(p[0]); });
+      tabBtns[p[0]] = b;
+      tabs.appendChild(b);
+    });
+    showTab(sideTab);
+    var sideBody = el("div", { "class": "rd-side-body" }, [outline, notes.box]);
+    var side = el("aside", { "class": "rd-side", id: "rd-side" }, [tabs, sideBody]);
+    var scrim = el("div", { "class": "rd-scrim" });
+
+    /* ---- the framed page ---- */
+    var frame = el("iframe", { src: emb.src, title: sl.name + " (" + inf.source + ")", referrerpolicy: "strict-origin-when-cross-origin" });
+    if (emb.video) {
+      frame.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen");
+      frame.setAttribute("allowfullscreen", "");
+    } else if (!/\.pdf($|#|\?)/i.test(emb.src)) {
+      // No "allow-top-navigation": the framed site cannot take over this tab.
+      // (A sandbox also stops the browser's PDF viewer, so PDFs go without.)
+      frame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads");
+    }
+    var stage = el("div", { "class": "rd-stage" + (emb.video ? " is-video" : "") }, [
+      el("p", { "class": "rd-loading", "aria-hidden": "true", text: "Loading\u2026" }),
+      frame
+    ]);
+
+    /* ---- bottom bar ---- */
+    var prevLink = el("a", { "class": "rd-btn rd-prev", href: prev ? hrefForTask(prev) : "#m/" + step.id, "aria-label": prev ? "Previous: " + splitLabel(prev.label).name : "Back to the module" }, [
+      icon(I_PREV), el("span", { "class": "rd-label", text: "Previous" })
+    ]);
+    var hint = el("p", { "class": "rd-hint", text: hostOf(task.url) === "cses.fi" && /\/problemset\//.test(task.url)
+      ? "To log in and submit, open in a new tab."
+      : "Page not loading? Open it in a new tab." });
+    var doneBtn = el("button", { type: "button", "class": "rd-btn rd-done", "aria-pressed": "false" }, [tickIcon(), el("span")]);
+    doneBtn.addEventListener("click", function () {
+      pendingReturn = null;
+      setStatus(id, statusOf(id) === "done" ? "learning" : "done");
+    });
+    var nextLink = el("a", { "class": "rd-btn rd-next", href: next ? hrefForTask(next) : "#roadmap" }, [
+      el("span", { "class": "rd-next-text" }, [
+        el("small", { text: next ? "Next" : "Finish" }),
+        el("span", { text: next ? splitLabel(next.label).name : "Back to the roadmap" })
+      ]),
+      icon(I_NEXT)
+    ]);
+    nextLink.addEventListener("click", function () {
+      if (statusOf(id) === "learning") { pendingReturn = null; setStatus(id, "done"); }
+    });
+    var foot = el("footer", { "class": "rd-foot" }, [prevLink, hint, doneBtn, nextLink]);
+    // Links inside the framed page belong to the other site: we cannot see or
+    // change them. A second load means one was followed, so offer the way back.
+    var loads = 0;
+    var backBtn = el("button", { type: "button", "class": "rd-btn", text: "Back to the lesson" });
+    var away = el("div", { "class": "rd-away", role: "status", hidden: "" }, [
+      el("p", { text: "You followed a link. If the page is blank or refused, that site cannot be shown here." }),
+      backBtn
+    ]);
+    frame.addEventListener("load", function () { loads++; away.hidden = loads < 2; });
+    backBtn.addEventListener("click", function () { loads = 0; away.hidden = true; frame.src = emb.src; });
+    var main = el("div", { "class": "rd-main" }, [away, stage, foot]);
+
+    var root = el("div", { "class": "reader lvl-" + (STEP[step.id].ti + 1) }, [top, el("div", { "class": "rd-body" }, [side, scrim, main])]);
+
+    /* ---- showing and hiding the sidebar ---- */
+    function setSide(open, remember) {
+      root.classList.toggle("side-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Hide the sidebar" : "Show the course outline");
+      var covering = open && narrow.matches;
+      if (covering) main.setAttribute("inert", ""); else main.removeAttribute("inert");
+      closeOverlay = covering ? function () { setSide(false); toggle.focus(); } : null;
+      if (remember && !narrow.matches) storeSet(KEY_OUTLINE, open ? "" : "closed");
+      if (open) requestAnimationFrame(showCurrent);
+    }
+    function showCurrent() {
+      var cur = outline.querySelector('[aria-current="page"]');
+      if (!cur || outline.hidden) return;
+      var a = cur.getBoundingClientRect(), b = sideBody.getBoundingClientRect();
+      if (a.top < b.top || a.bottom > b.bottom) sideBody.scrollTop += a.top - b.top - b.height / 3;
+    }
+    toggle.addEventListener("click", function () { setSide(!root.classList.contains("side-open"), true); });
+    scrim.addEventListener("click", function () { setSide(false); });
+    // On a small screen the sidebar starts closed, so the lesson is what you see.
+    setSide(!narrow.matches && storeGet(KEY_OUTLINE) !== "closed");
+
+    drawerRefresh = function () {
+      var s = statusOf(id), c = stepCounts(step);
+      var d = s === "done";
+      doneBtn.lastChild.textContent = d ? "Done" : "Mark done";
+      doneBtn.setAttribute("aria-pressed", d ? "true" : "false");
+      notes.skip.textContent = s === "skip" ? "Stop skipping this lesson" : "Skip this lesson";
+      modCount.textContent = c.done + " of " + c.total + " done";
+      modFill.style.width = (c.total ? Math.round(c.done / c.total * 100) : 0) + "%";
+      refreshers.forEach(function (f) { f(); });
+    };
+    returnShow = null;
+    return root;
+  }
+
   function lessonDrawer(id) {
     var info = TASK[id], task = info.task, step = info.step, tier = info.tier;
     var parts = splitTitle(step.title), sl = splitLabel(task.label), inf = taskInfo(task);
@@ -542,13 +900,24 @@
 
     // The main action. Opening the resource marks the lesson as Learning.
     var returnBox = null;
+    var emb = embedFor(task);
     if (task.url) {
-      var cta = el("a", { "class": "btn btn-primary btn-lg ext", href: task.url, target: "_blank", rel: "noopener noreferrer", text: ctaLabel(task, inf) });
+      var cta = emb
+        ? el("a", { "class": "btn btn-primary btn-lg", href: "#r/" + id, text: emb.video ? "Watch it here" : "Open it here" })
+        : el("a", { "class": "btn btn-primary btn-lg ext", href: task.url, target: "_blank", rel: "noopener noreferrer", text: ctaLabel(task, inf) });
       cta.addEventListener("click", function () {
-        pendingReturn = id;
+        if (!emb) pendingReturn = id;
         if (!statusOf(id)) setStatus(id, "learning");
       });
       body.push(cta);
+      if (emb) {
+        var alt = el("a", { "class": "alt-link ext", href: task.url, target: "_blank", rel: "noopener noreferrer", text: "Or open it on " + inf.source });
+        alt.addEventListener("click", function () {
+          pendingReturn = id;
+          if (!statusOf(id)) setStatus(id, "learning");
+        });
+        body.push(alt);
+      }
       returnBox = el("div", { "class": "return-box", hidden: "" }, [
         el("p", { "class": "return-title", text: "Welcome back. Did you finish this lesson?" }),
         el("div", { "class": "btn-row" }, [
@@ -560,7 +929,7 @@
     }
     body.push(el("p", { "class": "muted fineprint auto-note", text:
       id === "f1-language" ? "Choosing a language marks this lesson Done."
-      : task.url ? "Opening the link marks this lesson Learning. Pressing Next marks it Done."
+      : task.url ? "Opening the lesson marks it Learning. Pressing Next marks it Done."
       : "Pressing Next marks this lesson Done." }));
 
     var facts = el("dl", { "class": "facts" });
@@ -582,32 +951,13 @@
     });
     body.push(el("div", { "class": "progress-ctl" }, [el("p", { "class": "progress-ctl-label", text: "Your progress on this lesson" }), seg, el("p", { "class": "muted fineprint", text: "This is set for you. Change it here if you need to, or Skip a lesson you already know." })]));
 
-    var vis = visibleTasks(step), idx = vis.indexOf(task);
-    var prev = vis[idx - 1], next = vis[idx + 1];
+    var nb = neighbours(id), prev = nb.prev;
     var backHref = prev ? "#l/" + prev.id : "#m/" + step.id;
-    var list = step.track === "Interview" ? SIDE : MAIN;
-    var nextMod = list[list.indexOf(step) + 1] || null;
-    var nextHref, nextName;
-    if (next) { nextHref = "#l/" + next.id; nextName = splitLabel(next.label).name; }
-    else if (nextMod) { nextHref = "#m/" + nextMod.id; nextName = "Module: " + splitTitle(nextMod.title).name; }
-    else { nextHref = "#roadmap"; nextName = "Back to the roadmap"; }
     var foot = el("div", { "class": "drawer-foot" }, [
       el("a", { "class": "btn drawer-back", href: backHref, "aria-label": prev ? "Back to " + splitLabel(prev.label).name : "Back to the module" }, [
         el("span", { "class": "db-arrow", "aria-hidden": "true", text: "\u2190" }), el("span", { text: "Back" })
       ]),
-      (function () {
-        var a = el("a", { "class": "btn btn-primary drawer-next", href: nextHref }, [
-        el("span", { "class": "dn-text" }, [el("span", { "class": "dn-label", text: next ? "Next" : nextMod ? "Next module" : "Finish" }), el("span", { "class": "dn-name", text: nextName })]),
-        el("span", { "class": "db-arrow", "aria-hidden": "true", text: "\u2192" })
-        ]);
-        a.addEventListener("click", function () {
-          var st = statusOf(id);
-          // A lesson with a link counts as done once you started it and moved on.
-          // A lesson with no link counts as done when you press Next (unless you skipped it).
-          if (task.url ? st === "learning" : (st === "" || st === "learning")) { pendingReturn = null; setStatus(id, "done"); }
-        });
-        return a;
-      })()
+      nextButton(id, nb, function (t) { return "#l/" + t.id; })
     ]);
 
     drawerRefresh = function () {
@@ -715,8 +1065,11 @@
 
   function showDrawer(target) {
     drawerTarget = target;
+    closeOverlay = null;
     dlg.textContent = "";
-    dlg.appendChild(target.kind === "l" ? lessonDrawer(target.id) : moduleDrawer(target.id));
+    dlg.classList.toggle("is-reader", target.kind === "r");
+    var views = { m: moduleDrawer, l: lessonDrawer, r: readerView };
+    dlg.appendChild(views[target.kind](target.id));
     if (!dlg.open) dlg.showModal();
     var b = dlg.querySelector(".drawer-body");
     if (b) b.scrollTop = 0;
@@ -727,12 +1080,16 @@
   function hideDrawer() {
     drawerTarget = null;
     drawerRefresh = null;
+    closeOverlay = null;
     if (dlg.open) dlg.close();
+    dlg.textContent = ""; // drop any framed page so a video stops playing
   }
 
+  // Escape closes an open sidebar first, then the reader.
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && closeOverlay) { e.preventDefault(); closeOverlay(); } });
   dlg.addEventListener("close", function () {
-    // Closed with the X, Escape or a click outside: drop the #m/ or #l/ part of the address.
-    if (/^#[ml]\//.test(location.hash)) location.hash = "#roadmap";
+    // Closed with the X, Escape or a click outside: drop the #m/, #l/ or #r/ part of the address.
+    if (/^#[mlr]\//.test(location.hash)) location.hash = "#roadmap";
   });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
 
@@ -926,23 +1283,8 @@
   /* ---------- Build: resource library ---------- */
   var LIB_TYPES = [["book", "Books"], ["video", "Videos"], ["course", "Courses"], ["interactive", "Interactive"], ["reference", "References"], ["practice", "Practice"], ["contest", "Contests"]];
   var LIB_LABEL = { book: "Book", video: "Video course", course: "Course or guide", interactive: "Interactive", reference: "Reference", practice: "Practice", contest: "Contests" };
-  var LIB_ICON = {
-    book: ["M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z", "M5 18a2 2 0 0 1 2-2h12"],
-    video: ["M4 6h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z", "M10 9.5l5 2.5-5 2.5z"],
-    course: ["M3 8l9-4 9 4-9 4z", "M7 10v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"],
-    interactive: ["M3 12h4l2.5-6 4 12 2.5-6h5"],
-    reference: ["M4 6h16", "M4 11h16", "M4 16h10", "M4 21h7"],
-    practice: ["M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z", "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"],
-    contest: ["M8 4h8v5a4 4 0 0 1-8 0z", "M8 6H5a3 3 0 0 0 3 4", "M16 6h3a3 3 0 0 1-3 4", "M12 13v4", "M9 20h6"]
-  };
   var libState = { type: "", lang: "", q: "" };
   var libUI = null;
-
-  function libIcon(type) {
-    var s = svgEl("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
-    (LIB_ICON[type] || []).forEach(function (d) { s.appendChild(svgEl("path", { d: d })); });
-    return s;
-  }
 
   function libMatches(it, ignoreType) {
     if (!ignoreType && libState.type && it.type !== libState.type) return false;
@@ -956,21 +1298,14 @@
     return true;
   }
 
-  function libCard(it, featured) {
-    var tags = el("div", { "class": "lib-tags" });
-    tags.appendChild(el("span", { "class": "lib-tag lib-free", text: "Free" }));
-    if (it.level) tags.appendChild(el("span", { "class": "lib-tag", text: it.level }));
-    (it.langs || []).forEach(function (l) { tags.appendChild(el("span", { "class": "lib-tag", text: (langById(l) || {}).name || l })); });
-    var host = hostOf(it.url);
-    return el("article", { "class": "lib-card lib-" + it.type + (featured ? " is-featured" : "") }, [
-      el("div", { "class": "lib-head" }, [
-        el("span", { "class": "lib-icon" }, [libIcon(it.type)]),
-        el("span", { "class": "lib-kind", text: LIB_LABEL[it.type] })
-      ]),
+  // Every resource is the same row: title, what it is, then one line of details.
+  function libRow(it) {
+    var langs = (it.langs || []).map(function (l) { return (langById(l) || {}).name || l; }).join(", ");
+    var meta = [hostOf(it.url), it.level, langs].filter(Boolean).join(" \u00b7 ");
+    return el("li", { "class": "lib-item" }, [
       el("h3", { "class": "lib-title" }, [el("a", { "class": "lib-link ext", href: it.url, target: "_blank", rel: "noopener noreferrer", text: it.title })]),
-      el("p", { "class": "lib-by", text: (it.by ? it.by + " \u00b7 " : "") + host }),
       el("p", { "class": "lib-desc", text: it.desc }),
-      tags
+      el("p", { "class": "lib-meta", text: meta })
     ]);
   }
 
@@ -979,7 +1314,7 @@
     var grid = $("lib-grid"), fgrid = $("lib-featured-grid");
     grid.textContent = ""; fgrid.textContent = "";
 
-    // type chips with counts (counts respect language and search)
+    // type filters with counts (counts respect language and search)
     libUI.types.forEach(function (t) {
       var n = items.filter(function (it) { return libMatches(it, true) && (!t.id || it.type === t.id); }).length;
       t.count.textContent = n;
@@ -991,14 +1326,23 @@
     var shown = items.filter(function (it) { return libMatches(it, false); });
     var plain = !libState.type && !libState.q;
     var feat = plain ? shown.filter(function (it) { return it.featured; }) : [];
-    feat.forEach(function (it) { fgrid.appendChild(libCard(it, true)); });
+    feat.forEach(function (it) { fgrid.appendChild(libRow(it)); });
     $("lib-featured").hidden = feat.length === 0;
-    shown.forEach(function (it) { if (feat.indexOf(it) === -1) grid.appendChild(libCard(it, false)); });
+
+    // everything else, grouped under one heading per type
+    LIB_TYPES.forEach(function (p) {
+      var group = shown.filter(function (it) { return it.type === p[0] && feat.indexOf(it) === -1; });
+      if (!group.length) return;
+      grid.appendChild(el("section", { "class": "lib-group" }, [
+        el("h2", { "class": "lib-shelf-title", text: p[1] }),
+        el("ul", { "class": "lib-list" }, group.map(libRow))
+      ]));
+    });
 
     var cur = libState.lang ? (langById(libState.lang) || {}).name : "";
     $("lib-count").textContent = shown.length + (shown.length === 1 ? " resource" : " resources") + (cur ? " for " + cur + ", plus ones that suit any language" : "");
     $("lib-empty").hidden = shown.length > 0;
-    grid.hidden = shown.length === feat.length;
+    grid.hidden = grid.children.length === 0;
   }
 
   function buildResources() {
@@ -1050,6 +1394,10 @@
     h.checklist.forEach(function (t) { $("checklist").appendChild(el("li", null, [el("span", { text: t })])); });
     h.etiquette.forEach(function (t) { $("etiquette").appendChild(el("li", { text: t })); });
 
+    // "On this page": plain buttons, because the address hash is used for routing.
+    Array.prototype.forEach.call(document.querySelectorAll("[data-jump]"), function (b) {
+      b.addEventListener("click", function () { $(b.getAttribute("data-jump")).scrollIntoView({ behavior: "smooth" }); });
+    });
     $("copy-template").addEventListener("click", function () {
       copyText(h.template).then(
         function () { say("Template copied. Paste it into the group."); },
@@ -1186,6 +1534,7 @@
     var oc = overallCounts();
     $("rm-total").textContent = oc.done + " of " + oc.total + " lessons done";
     if (drawerRefresh) drawerRefresh();
+    listRefresh.forEach(function (f) { f(); });
     refreshBars();
     updateStats();
     renderUpNext();
@@ -1206,6 +1555,10 @@
 
     if (parts[0] === "m" && STEP[parts[1]]) { view = "roadmap"; target = { kind: "m", id: parts[1] }; }
     else if (parts[0] === "l" && TASK[parts[1]]) { view = "roadmap"; target = { kind: "l", id: parts[1] }; }
+    else if (parts[0] === "r" && TASK[parts[1]]) {
+      // A lesson that cannot be framed falls back to its notes.
+      view = "roadmap"; target = { kind: embedFor(TASK[parts[1]].task) ? "r" : "l", id: parts[1] };
+    }
     else if (h === "roadmap" || h === "syllabus") view = "roadmap";
     else if (tierIds.indexOf(h) !== -1) { view = "roadmap"; tierAnchor = h; }
     else if (h === "help") view = "help";
@@ -1226,16 +1579,18 @@
 
     if (target) {
       if (prevView !== "roadmap") {
-        var node = target.kind === "l" ? taskRefs[target.id].li : stepEls[target.id].row;
+        var node = target.kind === "m" ? stepEls[target.id].row : taskRefs[target.id].li;
         node.scrollIntoView({ block: "center" });
       }
       showDrawer(target);
+      // Arriving on the reader by Next or by a shared address also counts as opening it.
+      if (target.kind === "r" && !statusOf(target.id)) setStatus(target.id, "learning");
       return;
     }
     hideDrawer();
 
     if (tierAnchor) {
-      tierEls[tierAnchor].scrollIntoView();
+      (rmView === "list" ? listTiers : tierEls)[tierAnchor].scrollIntoView();
     } else if (h === "join") {
       $("join").scrollIntoView();
     } else if (!initial && changed && !(prevView === "roadmap" && view === "roadmap")) {
@@ -1282,6 +1637,7 @@
   loadProgress();
   buildHome();
   buildRoadmap();
+  buildList();
   fillLangPickers(document);
   buildResources();
   buildHelp();

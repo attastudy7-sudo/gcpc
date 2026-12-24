@@ -87,6 +87,11 @@ function C(id,label,path,summary,todo){return X(id,label,CPALG+path,"CP-Algorith
 function L(lang,t){t.lang=lang;return t;}
 
 window.CPC_DATA = {
+  // Sites that refuse to be shown inside another page. Their lessons open in a
+  // new tab instead of the in-app reader. Host names without "www.".
+  // To force one lesson to a new tab, give that task `embed: false`.
+  noEmbed: ["codeforces.com", "cs50.harvard.edu", "leetcode.com"],
+
   /* One-line description of each linked site, shown in the task dialog.
      Keyed by the exact task url. A task can override with its own `source` / `about`. */
   about: {
@@ -960,8 +965,8 @@ window.CPC_DATA = {
     guide: [
       { title: "Tap a topic", text: "Scroll the roadmap and tap a topic bubble. Start at the top if you are new.", img: "images/guide-1-topic.png", w: 1000, h: 390, alt: "The roadmap with the Binary search and two pointers topic outlined in red." },
       { title: "Tap Start", text: "A panel opens with the topic's lessons in order. Tap Start, or tap any lesson in the list.", img: "images/guide-2-start.png", w: 554, h: 681, alt: "The topic panel with the Start button outlined in red." },
-      { title: "Tap the big button", text: "It opens the lesson, video or problem on its own site, and the roadmap marks the lesson as Learning. The button says where it goes, for example Watch the video on YouTube.", img: "images/guide-3-button.png", w: 554, h: 681, alt: "The lesson panel with the big Watch the video on YouTube button outlined in red." },
-      { title: "Come back and press Next", text: "When you finish, return to this tab. The roadmap asks if you finished, then press Next to move on. Progress is saved for you. Already know a lesson? Press Skip.", img: "images/guide-4-next.png", w: 554, h: 681, alt: "The lesson panel with the Next button outlined in red." }
+      { title: "Tap the big button", text: "Most lessons, videos and problems open right here, and the roadmap marks the lesson as Learning. A few sites only open in a new tab, and the button says so.", img: "images/guide-3-button.png", w: 554, h: 681, alt: "The lesson panel with the big Watch it here button outlined in red." },
+      { title: "Come back and press Next", text: "When you finish, press Next to move on. If the lesson opened in a new tab, come back to this one first. Progress is saved for you. Already know a lesson? Press Skip.", img: "images/guide-4-next.png", w: 554, h: 681, alt: "The lesson panel with the Next button outlined in red." }
     ],
     lead: "Fill in the template, then run the checklist.",
     templateTitle: "Help-request template",

@@ -72,7 +72,8 @@
     <p id="storage-warning" class="note" hidden>Your browser is blocking storage, so progress will not be saved after you close this page. Use Export progress to keep a copy.</p>
 
     <!-- HOME -->
-    <section id="view-home" class="view narrow" aria-labelledby="home-title">
+    <section id="view-home" class="view" aria-labelledby="home-title">
+      <div class="home-top">
       <div class="hero">
         <h1 id="home-title" tabindex="-1"></h1>
         <p class="lead" id="tagline"></p>
@@ -82,30 +83,25 @@
         </div>
       </div>
 
-      <div class="home-grid">
-        <div class="home-main">
-          <section class="panel continue" aria-labelledby="progress-title">
-            <h2 id="progress-title" class="label">Your progress</h2>
-            <div id="overall-progress"></div>
-            <div class="upnext" id="upnext"></div>
-          </section>
-
-          <section class="block" id="start-box" aria-labelledby="start-title">
-            <h2 id="start-title">Where do I start?</h2>
-            <p class="muted" id="start-intro"></p>
-            <ul class="list tier-list" id="start-tiers"></ul>
-            <p class="note" id="start-guidance"></p>
-          </section>
-        </div>
-
-        <div class="home-side">
-          <section class="block" id="join" aria-labelledby="join-title">
-            <h2 id="join-title">Join the community</h2>
-            <p class="muted">Our WhatsApp groups.</p>
-            <ul class="list" id="group-list"></ul>
-          </section>
-        </div>
+        <section class="panel continue" aria-labelledby="progress-title">
+          <h2 id="progress-title" class="label">Your progress</h2>
+          <div id="overall-progress"></div>
+          <div class="upnext" id="upnext"></div>
+        </section>
       </div>
+
+      <section class="block" id="start-box" aria-labelledby="start-title">
+        <h2 id="start-title">Where do I start?</h2>
+        <p class="muted" id="start-intro"></p>
+        <ul class="list tier-list" id="start-tiers"></ul>
+        <p class="note" id="start-guidance"></p>
+      </section>
+
+      <section class="block" id="join" aria-labelledby="join-title">
+        <h2 id="join-title">Join the community</h2>
+        <p class="muted">Our WhatsApp groups.</p>
+        <ul class="list" id="group-list"></ul>
+      </section>
     </section>
 
     <!-- ROADMAP -->
@@ -118,6 +114,10 @@
         <nav class="stage-pills" aria-label="Jump to a stage" id="stage-pills"></nav>
         <span class="rm-total num" id="rm-total"></span>
         <div class="rm-bar-actions">
+          <div class="rm-switch" role="group" aria-label="Roadmap view">
+            <button type="button" data-rmview="map" aria-pressed="true">Map</button>
+            <button type="button" data-rmview="list" aria-pressed="false">List</button>
+          </div>
           <button type="button" class="btn btn-sm" id="key-btn" popovertarget="rm-key" aria-label="Show the key">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
             Key
@@ -127,6 +127,7 @@
         <div id="rm-key" class="rm-key" popover aria-label="Key to the roadmap"></div>
       </div>
       <div id="roadmap-body"></div>
+      <div id="roadmap-list" hidden></div>
     </section>
 
     <!-- RESOURCES -->
@@ -136,68 +137,78 @@
         <p class="lead" id="resources-intro"></p>
       </div>
 
-      <div class="lib-tools">
-        <div class="lib-top">
+      <div class="lib-layout">
+        <div class="lib-side">
           <label class="lib-search">
             <span class="sr-only">Search the library</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-            <input type="search" id="lib-q" placeholder="Search books, videos, topics" autocomplete="off">
+            <input type="search" id="lib-q" placeholder="Search" autocomplete="off">
           </label>
-          <div class="lib-lang">
-            <span class="lib-lang-label" id="lib-lang-label">Language</span>
-            <div class="lib-lang-btns" id="lib-lang" role="group" aria-labelledby="lib-lang-label"></div>
+          <div>
+            <p class="lib-filter-label" aria-hidden="true">Type</p>
+            <div class="lib-types" id="lib-types" role="group" aria-label="Filter by type"></div>
+          </div>
+          <div>
+            <p class="lib-filter-label" aria-hidden="true">Language</p>
+            <div class="lib-lang-btns" id="lib-lang" role="group" aria-label="Filter by language"></div>
           </div>
         </div>
-        <div class="lib-types" id="lib-types" role="group" aria-label="Filter by type"></div>
-      </div>
 
-      <p class="lib-count" id="lib-count" role="status" aria-live="polite"></p>
-      <section id="lib-featured" class="lib-featured" aria-labelledby="lib-featured-title">
-        <h2 id="lib-featured-title" class="lib-shelf-title">Start here</h2>
-        <div class="lib-grid" id="lib-featured-grid"></div>
-      </section>
-      <div class="lib-grid" id="lib-grid"></div>
-      <div class="lib-empty" id="lib-empty" hidden>
-        <p class="lib-empty-title">Nothing matches</p>
-        <p class="muted">Try a different word, or clear the filters.</p>
-        <button type="button" class="btn btn-sm" id="lib-reset">Clear filters</button>
+        <div class="lib-main">
+          <p class="lib-count" id="lib-count" role="status" aria-live="polite"></p>
+          <section id="lib-featured" aria-labelledby="lib-featured-title">
+            <h2 id="lib-featured-title" class="lib-shelf-title">Start here</h2>
+            <ul class="lib-list" id="lib-featured-grid"></ul>
+          </section>
+          <div id="lib-grid"></div>
+          <div class="lib-empty" id="lib-empty" hidden>
+            <p class="lib-empty-title">Nothing matches</p>
+            <p class="muted">Try a different word, or clear the filters.</p>
+            <button type="button" class="btn btn-sm" id="lib-reset">Clear filters</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- HELP -->
-    <section id="view-help" class="view narrow" aria-labelledby="help-title" hidden>
+    <section id="view-help" class="view" aria-labelledby="help-title" hidden>
       <div class="page-head">
         <h1 id="help-title" tabindex="-1">Get help</h1>
         <p class="lead" id="help-lead"></p>
       </div>
 
-      <div class="help-grid">
-        <section class="block guide" aria-labelledby="guide-title">
-          <h2 id="guide-title"></h2>
-          <p class="muted" id="guide-intro"></p>
-          <ol class="guide-steps" id="guide-steps"></ol>
-        </section>
+      <div class="doc-layout">
+        <nav class="doc-nav" aria-label="On this page">
+          <button type="button" data-jump="help-ask">Ask for help</button>
+          <button type="button" data-jump="help-check">Before you post</button>
+          <button type="button" data-jump="help-etiquette">Group etiquette</button>
+          <button type="button" data-jump="help-guide">Using the roadmap</button>
+        </nav>
 
-        <section class="block" aria-labelledby="template-title">
-          <h2 id="template-title"></h2>
-          <p class="muted" id="template-intro"></p>
-          <div class="code-panel">
-            <div class="code-bar">
-              <span class="code-name">help-request.txt</span>
-              <button type="button" id="copy-template" class="btn btn-primary btn-sm">Copy template</button>
+        <div class="doc-main">
+          <section id="help-ask" aria-labelledby="template-title">
+            <h2 id="template-title"></h2>
+            <p class="muted" id="template-intro"></p>
+            <div class="code-panel">
+              <div class="code-bar">
+                <span class="code-name">help-request.txt</span>
+                <button type="button" id="copy-template" class="btn btn-primary btn-sm">Copy template</button>
+              </div>
+              <pre id="template-text" class="template" tabindex="0" aria-labelledby="template-title"></pre>
             </div>
-            <pre id="template-text" class="template" tabindex="0" aria-labelledby="template-title"></pre>
-          </div>
-        </section>
-
-        <div class="help-side">
-          <section class="block" aria-labelledby="checklist-title">
+          </section>
+          <section id="help-check" aria-labelledby="checklist-title">
             <h2 id="checklist-title"></h2>
             <ol class="steps-list" id="checklist"></ol>
           </section>
-          <section class="block" aria-labelledby="etiquette-title">
+          <section id="help-etiquette" aria-labelledby="etiquette-title">
             <h2 id="etiquette-title"></h2>
             <ul class="dot-list" id="etiquette"></ul>
+          </section>
+          <section id="help-guide" class="guide" aria-labelledby="guide-title">
+            <h2 id="guide-title"></h2>
+            <p class="muted" id="guide-intro"></p>
+            <ol class="guide-steps" id="guide-steps"></ol>
           </section>
         </div>
       </div>
